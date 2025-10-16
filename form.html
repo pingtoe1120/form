@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>理財機器人｜風險屬性問卷</title>
+    <style>
+        :root {
+            --card: #fff;
+            --bg: #f5f7fb;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --ring: #dbeafe;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial
+        }
+
+        .wrap {
+            max-width: 860px;
+            margin: 32px auto;
+            padding: 0 16px
+        }
+
+        .progress {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 20px
+        }
+
+        .bar {
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+            transition: width .25s ease
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+            padding: 28px 22px
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0 0 4px
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+
+        .step {
+            display: none
+        }
+
+        .step.active {
+            display: block
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 12px;
+            cursor: pointer
+        }
+
+        .opt:hover {
+            border-color: var(--ring);
+            background: #f9fbff
+        }
+
+        .opt input {
+            accent-color: var(--primary)
+        }
+
+        .help {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 14px
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .ghost {
+            background: #eef2ff;
+            color: #1e40af
+        }
+
+        .pill {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-left: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="progress">
+            <div id="bar" class="bar"></div>
+        </div>
+
+        <div class="card">
+            <h1>風險屬性問卷 <span id="pill" class="pill">第 1 / 10 題</span></h1>
+            <p class="sub">請依直覺作答，完成後會自動帶入你的基金篩選與 AI 建議。</p>
+
+            <!-- Q1 -->
+            <div class="step active" data-step="1">
+                <h2>1. 當市場出現波動時，您會如何反應？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q1" value="1"> (A) 擔心並尋求減少風險</label>
+                    <label class="opt"><input type="radio" name="q1" value="2"> (B) 感到不安，但會堅持不變</label>
+                    <label class="opt"><input type="radio" name="q1" value="3"> (C) 尋找更多投資機會</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q2 -->
+            <div class="step" data-step="2">
+                <h2>2. 若您的投資損失了 20%，您會怎麼做？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q2" value="1"> (A) 立即賣出，以減少損失</label>
+                    <label class="opt"><input type="radio" name="q2" value="2"> (B) 保持不變，等待市場回升</label>
+                    <label class="opt"><input type="radio" name="q2" value="3"> (C) 購買更多，視為進場的好機會</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q3 -->
+            <div class="step" data-step="3">
+                <h2>3. 對長期投資（5 年以上）的態度？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q3" value="1"> (A) 不願意承擔過多風險</label>
+                    <label class="opt"><input type="radio" name="q3" value="2"> (B) 接受適度波動並追求穩定回報</label>
+                    <label class="opt"><input type="radio" name="q3" value="3"> (C) 追求報酬、能承受較大波動</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q4 -->
+            <div class="step" data-step="4">
+                <h2>4. 你投資的主要目的？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q4" value="1"> (A) 穩定資金 / 資本保值</label>
+                    <label class="opt"><input type="radio" name="q4" value="2"> (B) 提早退休、教育基金</label>
+                    <label class="opt"><input type="radio" name="q4" value="3"> (C) 高風險、追求快速財富成長</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q5 -->
+            <div class="step" data-step="5">
+                <h2>5. 有充裕資金時，你會選擇哪些投資標的？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q5" value="1"> (A) 低風險、穩定回報</label>
+                    <label class="opt"><input type="radio" name="q5" value="2"> (B) 穩健型資產</label>
+                    <label class="opt"><input type="radio" name="q5" value="3"> (C) 高風險、高回報資產</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q6 -->
+            <div class="step" data-step="6">
+                <h2>6. 可接受的投資波動區間？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q6" value="1"> (A) 約 -5% ～ +5%</label>
+                    <label class="opt"><input type="radio" name="q6" value="2"> (B) 約 -15% ～ +15%</label>
+                    <label class="opt"><input type="radio" name="q6" value="3"> (C) 約 -30% ～ +30%</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q7 -->
+            <div class="step" data-step="7">
+                <h2>7. 是否曾經歷過重大的投資損失？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q7" value="1"> (A) 是，且更保守看待風險</label>
+                    <label class="opt"><input type="radio" name="q7" value="2"> (B) 是，但仍願意持續投資</label>
+                    <label class="opt"><input type="radio" name="q7" value="3"> (C) 尚未有投資經驗</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q8 -->
+            <div class="step" data-step="8">
+                <h2>8. 你偏好的資產種類？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q8" value="1"> (A) 國債 / 國庫券</label>
+                    <label class="opt"><input type="radio" name="q8" value="2"> (B) 股票與債券混合基金</label>
+                    <label class="opt"><input type="radio" name="q8" value="3"> (C) 科技股、AI 概念股</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q9 -->
+            <div class="step" data-step="9">
+                <h2>9. 預期的投資期限？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q9" value="1"> (A) 少於 1 年</label>
+                    <label class="opt"><input type="radio" name="q9" value="2"> (B) 1 ～ 3 年</label>
+                    <label class="opt"><input type="radio" name="q9" value="3"> (C) 超過 5 年</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- Q10 -->
+            <div class="step" data-step="10">
+                <h2>10. 你的投資經驗？</h2>
+                <div class="options">
+                    <label class="opt"><input type="radio" name="q10" value="1"> (A) 沒有經驗</label>
+                    <label class="opt"><input type="radio" name="q10" value="2"> (B) 有一些經驗</label>
+                    <label class="opt"><input type="radio" name="q10" value="3"> (C) 有豐富經驗</label>
+                </div>
+                <p class="help">沒有標準答案，重點是符合你的真實想法。</p>
+            </div>
+
+            <!-- ===== 按鈕區塊（只有上一題 & 送出） ===== -->
+            <div class="actions">
+                <button id="prevBtn" class="ghost" type="button">上一題</button>
+                <button id="submitBtn" class="btn" type="button" style="display:none">送出</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL = 10;
+        let idx = 1;
+        let isTransitioning = false;
+
+        const steps = document.querySelectorAll(".step");
+        const bar = document.querySelector("#bar");
+        const pill = document.querySelector("#pill");
+        const prevBtn = document.querySelector("#prevBtn");
+        const submitBtn = document.querySelector("#submitBtn");
+
+        function hasAnswer(step) {
+            return !!document.querySelector(`input[name="q${step}"]:checked`);
+        }
+
+        function show(step) {
+            steps.forEach(el => el.classList.remove("active"));
+            document.querySelector(`.step[data-step="${step}"]`).classList.add("active");
+            const pct = Math.min(100, Math.round((step / TOTAL) * 100));
+            bar.style.width = pct + "%";
+            document.querySelector(".progress").setAttribute("aria-valuenow", String(pct));
+
+            pill.textContent = `第 ${step} / ${TOTAL} 題`;
+
+            prevBtn.disabled = (step === 1);
+            submitBtn.style.display = (step === TOTAL) ? "inline-block" : "none";
+            submitBtn.disabled = (step === TOTAL) && !hasAnswer(step);
+        }
+
+        function gotoPrev() { if (idx > 1) { idx--; show(idx); } }
+
+        // 自動進下一題（最後一題不自動送出）
+        document.querySelectorAll("input[type=radio]").forEach(r => {
+            r.addEventListener("change", (e) => {
+                const stepEl = e.target.closest(".step");
+                const stepNum = Number(stepEl?.dataset.step || 0);
+                if (stepNum !== idx) return;
+
+                submitBtn.disabled = (idx === TOTAL) && !hasAnswer(idx);
+
+                if (idx < TOTAL && !isTransitioning) {
+                    isTransitioning = true;
+                    setTimeout(() => {
+                        if (stepNum === idx) { idx++; show(idx); }
+                        isTransitioning = false;
+                    }, 120);
+                }
+            });
+        });
+
+        prevBtn.addEventListener("click", gotoPrev);
+        submitBtn.addEventListener("click", submitTotalScore);
+
+        // 初始顯示
+        show(idx);
+
+        // —— 計分與導向 ——
+        function submitTotalScore() {
+            if (!hasAnswer(TOTAL)) { alert("請先完成本題"); return; }
+
+            let score = 0;
+            const answers = [];
+            for (let i = 1; i <= TOTAL; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                const val = Number(checked?.value || 0);
+                score += val;
+                answers.push({ q: i, value: val, label: checked?.parentElement?.innerText?.trim() || "" });
+            }
+
+            let riskLevel = "穩健型";
+            if (score <= 14) riskLevel = "保守型";
+            else if (score >= 23) riskLevel = "積極型";
+
+            // 1) 寫入 sessionStorage + 備援 localStorage
+            sessionStorage.setItem("riskScore", String(score));
+            sessionStorage.setItem("riskLevel", riskLevel);
+            sessionStorage.setItem("riskAnswers", JSON.stringify(answers));
+            localStorage.setItem("riskScore", String(score));
+            localStorage.setItem("riskLevel", riskLevel);
+            localStorage.setItem("riskAnswers", JSON.stringify(answers));
+
+            // 2) 組 URL 參數（用同一個 origin，避免 localhost/127.0.0.1 不一致）
+            const next = new URL('/funding/', location.origin);
+            next.searchParams.set('score', String(score));
+            next.searchParams.set('level', riskLevel);
+            next.searchParams.set(
+                'answers',
+                btoa(unescape(encodeURIComponent(JSON.stringify(answers))))
+            );
+
+            // 3) 導頁：用 assign 留返回、或 replace 不留返回
+            window.location.assign(next.href);   // 或 window.location.replace(next.href)
+        }
+    </script>
+</body>
+
+</html>
